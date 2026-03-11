@@ -18,7 +18,9 @@ When project files are added, update this document to reflect the actual stack, 
 - Feature branches: `feature/<short-description>`
 - Bug fixes: `fix/<short-description>`
 - Chores/maintenance: `chore/<short-description>`
-- AI-assisted branches: `claude/<task-id>`
+- AI-assisted branches: `claude/<task-slug>-<session-id>` (e.g. `claude/claude-md-mmlnf8za2nt2djrg-exB7M`)
+
+AI branches must follow the `claude/` prefix convention. Pushes to branches outside this pattern may be rejected by the remote with HTTP 403.
 
 ### Commit Messages
 Follow [Conventional Commits](https://www.conventionalcommits.org/):
@@ -90,7 +92,14 @@ Document required environment variables in `.env.example`. Never commit real sec
 
 ## Project Structure
 
-> This section should be updated to reflect the actual layout once files are added.
+**Current state (2026-03-11):** Only `CLAUDE.md` is committed. No application source code exists yet.
+
+```
+/
+└── CLAUDE.md           # This file — AI assistant guidance
+```
+
+Once source files are added, expand this section to reflect the actual layout:
 
 ```
 /
@@ -166,8 +175,9 @@ When working in this repository, AI assistants should:
 4. **No over-engineering** — avoid adding features, abstractions, or error handling beyond what is needed.
 5. **No unnecessary comments** — don't add docstrings or comments to code that wasn't changed.
 6. **Confirm destructive actions** — ask before deleting files, force-pushing, or making irreversible changes.
-7. **Follow branch rules** — develop on the designated feature branch; never push directly to `main`.
-8. **Update this file** — when the project structure or conventions change, update CLAUDE.md to reflect the current state.
+7. **Follow branch rules** — develop on the designated `claude/<task-slug>-<session-id>` branch; never push directly to `master` or `main`.
+8. **Push correctly** — always use `git push -u origin <branch-name>`; the branch name must start with `claude/` or pushes will fail with 403.
+9. **Update this file** — when the project structure or conventions change, update CLAUDE.md to reflect the current state.
 
 ---
 
@@ -181,4 +191,4 @@ When working in this repository, AI assistants should:
 
 ---
 
-*Last updated: 2026-03-11 — Repository is newly initialized. Update this file as the project evolves.*
+*Last updated: 2026-03-11 — Repository is newly initialized; only CLAUDE.md is committed. Default branch is `master`. AI work branches follow the `claude/<task-slug>-<session-id>` convention. Update this file as the project evolves.*
